@@ -1,0 +1,124 @@
+{
+  "name": "produtos",
+  "type": "object",
+  "required": [
+    "nome",
+    "preco",
+    "categoria",
+    "revenda_id",
+    "createdAt"
+  ],
+  "properties": {
+    "nome": {
+      "bsonType": "string",
+      "minLength": 2,
+      "maxLength": 200,
+      "description": "Nome do produto"
+    },
+    "descricao": {
+      "bsonType": "string",
+      "maxLength": 1000,
+      "description": "Descrição do produto"
+    },
+    "preco": {
+      "bsonType": "number",
+      "minimum": 0,
+      "description": "Preço do produto"
+    },
+    "categoria": {
+      "bsonType": "string",
+      "description": "Nome da categoria do produto"
+    },
+    "imagens": {
+      "bsonType": "array",
+      "items": {
+        "bsonType": "string"
+      },
+      "description": "URLs das imagens do produto"
+    },
+    "estoque": {
+      "bsonType": "int",
+      "minimum": 0,
+      "description": "Quantidade em estoque"
+    },
+    "disponivel": {
+      "bsonType": "bool",
+      "description": "Se o produto está disponível"
+    },
+    "revenda_id": {
+      "bsonType": "string",
+      "description": "ID da revenda proprietária"
+    },
+    "tags": {
+      "bsonType": "array",
+      "items": {
+        "bsonType": "string"
+      },
+      "description": "Tags do produto"
+    },
+    "destaque": {
+      "bsonType": "bool",
+      "description": "Se o produto está em destaque"
+    },
+    "preco_promocional": {
+      "bsonType": "number",
+      "minimum": 0,
+      "description": "Preço promocional do produto (opcional)"
+    },
+    "variacoes": {
+      "bsonType": "array",
+      "items": {
+        "bsonType": "object",
+        "required": ["nome", "valores"],
+        "properties": {
+          "nome": {
+            "bsonType": "string",
+            "description": "Nome da variação (ex: Cor, Tamanho)"
+          },
+          "valores": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "required": ["valor"],
+              "properties": {
+                "valor": {
+                  "bsonType": "string",
+                  "description": "Valor da variação (ex: Azul, P)"
+                },
+                "preco": {
+                  "bsonType": "number",
+                  "minimum": 0,
+                  "description": "Preço específico desta variação"
+                },
+                "estoque": {
+                  "bsonType": "int",
+                  "minimum": 0,
+                  "description": "Estoque específico desta variação"
+                }
+              }
+            },
+            "description": "Lista de valores possíveis para esta variação"
+          }
+        }
+      },
+      "description": "Variações do produto (cor, tamanho, etc)"
+    },
+    "colecoes": {
+      "bsonType": "array",
+      "items": {
+        "bsonType": "string"
+      },
+      "description": "IDs das coleções que o produto pertence"
+    },
+    "createdAt": {
+      "bsonType": "string",
+      "title": "datetime",
+      "description": "Data de criação"
+    },
+    "updatedAt": {
+      "bsonType": "string",
+      "title": "datetime",
+      "description": "Data de atualização"
+    }
+  }
+}

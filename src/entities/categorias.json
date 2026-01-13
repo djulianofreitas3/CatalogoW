@@ -1,0 +1,46 @@
+{
+  "name": "categorias",
+  "type": "object",
+  "required": [
+    "nome",
+    "revenda_id",
+    "layout_tipo",
+    "createdAt"
+  ],
+  "properties": {
+    "nome": {
+      "bsonType": "string",
+      "minLength": 2,
+      "maxLength": 50,
+      "description": "Nome da categoria"
+    },
+    "emoji": {
+      "bsonType": "string",
+      "description": "Emoji que representa a categoria (opcional no layout padrão)"
+    },
+    "revenda_id": {
+      "bsonType": "string",
+      "description": "ID da revenda proprietária"
+    },
+    "layout_tipo": {
+      "bsonType": "string",
+      "enum": ["padrao", "cotidiano", "convencional"],
+      "description": "Tipo de layout que esta categoria pertence"
+    },
+    "ordem": {
+      "bsonType": "int",
+      "minimum": 0,
+      "description": "Ordem de exibição da categoria"
+    },
+    "createdAt": {
+      "bsonType": "string",
+      "title": "datetime",
+      "description": "Data de criação"
+    },
+    "updatedAt": {
+      "bsonType": "string",
+      "title": "datetime",
+      "description": "Data de atualização"
+    }
+  }
+}

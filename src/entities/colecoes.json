@@ -1,0 +1,50 @@
+{
+  "name": "colecoes",
+  "type": "object",
+  "required": [
+    "nome",
+    "icone",
+    "revenda_id",
+    "ordem",
+    "ativo",
+    "creator",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "nome": {
+      "bsonType": "string",
+      "description": "Nome da coleção (ex: Promoções, Lançamentos, Perfumaria)"
+    },
+    "icone": {
+      "bsonType": "string",
+      "description": "URL da imagem do ícone da coleção (ex: https://cdn-static-lumi.artvibe.ai/...)"
+    },
+    "revenda_id": {
+      "bsonType": "string",
+      "description": "ID da revenda proprietária"
+    },
+    "ordem": {
+      "bsonType": "int",
+      "description": "Ordem de exibição (menor aparece primeiro)"
+    },
+    "ativo": {
+      "bsonType": "bool",
+      "description": "Se a coleção está ativa/visível"
+    },
+    "creator": {
+      "bsonType": "string",
+      "description": "ID do criador"
+    },
+    "createdAt": {
+      "bsonType": "string",
+      "title": "datetime",
+      "description": "Data de criação ISO 8601"
+    },
+    "updatedAt": {
+      "bsonType": "string",
+      "title": "datetime",
+      "description": "Data de atualização ISO 8601"
+    }
+  }
+}

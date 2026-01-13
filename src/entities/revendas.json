@@ -1,0 +1,84 @@
+
+{
+  "name": "revendas",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["nome", "email", "senha", "status", "owner_id", "createdAt"],
+        "properties": {
+          "nome": {
+            "bsonType": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "Nome da revenda"
+          },
+          "email": {
+            "bsonType": "string",
+            "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "description": "Email de acesso da revenda"
+          },
+          "senha": {
+            "bsonType": "string",
+            "minLength": 6,
+            "description": "Senha de acesso da revenda"
+          },
+          "telefone": {
+            "bsonType": "string",
+            "description": "Telefone da revenda"
+          },
+          "endereco": {
+            "bsonType": "string",
+            "description": "Endereço da revenda"
+          },
+          "valor_mensalidade": {
+            "bsonType": "number",
+            "description": "Valor da mensalidade da revenda"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["ativa", "inativa", "suspensa"],
+            "description": "Status da revenda"
+          },
+          "owner_id": {
+            "bsonType": "string",
+            "description": "ID do usuário proprietário (Dashboard Metre)"
+          },
+          "configuracoes": {
+            "bsonType": "object",
+            "properties": {
+              "logo": {
+                "bsonType": "string",
+                "description": "URL do logo da revenda"
+              },
+              "cores": {
+                "bsonType": "object",
+                "properties": {
+                  "primaria": { "bsonType": "string" },
+                  "secundaria": { "bsonType": "string" }
+                }
+              },
+              "catalogo_publico": {
+                "bsonType": "bool",
+                "description": "Se o catálogo é público"
+              }
+            }
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
